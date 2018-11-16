@@ -1,5 +1,25 @@
 The package contains the module `AltCode.Fake.DotNet.Gendarme` which requires qualified access.
 
+## Example
+
+```
+Target.create "Gendarme" (fun _ ->
+  Directory.ensure "./_Reports"
+  [ ("./Build/rules-fake.xml",
+     [ "_Binaries/AltCode.Fake.DotNet.Gendarme/Debug+AnyCPU/AltCode.Fake.DotNet.Gendarme.dll" ]) ]
+  |> Seq.iter (fun (ruleset, files) ->
+       Gendarme.run { Gendarme.Params.Create() with WorkingDirectory = "."
+                                                    Severity = Gendarme.Severity.All
+                                                    Confidence = Gendarme.Confidence.All
+                                                    Configuration = ruleset
+                                                    Console = true
+                                                    Log = "./_Reports/gendarme.html"
+                                                    LogKind = Gendarme.LogKind.Html
+                                                    Targets = files }))
+```
+
+## API details
+
 To perform a Gendarme analysis use 
 ```
 Gendarme.run (parameters:Gendarme.Params) : unit
