@@ -59,7 +59,7 @@ type Gendarme.Params =
     Confidence : Confidence
     /// Fail the build if a defect is reported
     /// Default is true
-    FailBuildOnDefect : true }
+    FailBuildOnDefect : bool }
  static member Create()
 ```
 The default value emitted by `Create()` is equivalent to the command line 
