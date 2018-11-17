@@ -41,7 +41,7 @@ type Gendarme.Params =
     LogKind : LogKind
     /// Do not report defects listed in the specified file.
     Ignore : string seq
-    /// Stop reporting after this many defects are found.
+    /// When present and > 0 , stop reporting after this many defects are found.
     Limit : uint8
     /// True -> Show defects on the console even if Log is specified
     Console : bool
@@ -56,14 +56,17 @@ type Gendarme.Params =
     Severity : Severity
     /// Filter defects for the specified confidence levels.
     /// Default is 'normal+'
-    Confidence : Confidence }
+    Confidence : Confidence
+    /// Fail the build if a defect is reported
+    /// Default is true
+    FailBuildOnDefect : true }
  static member Create()
 ```
-The default value emited by `Create()` is equivalent to the command line 
+The default value emitted by `Create()` is equivalent to the command line 
 ```
-gendarme.exe --limit 0 --console --severity medium+ --confidence normal+
+gendarme.exe --console --severity medium+ --confidence normal+
 ```
-where the default tool-path for `gendarme.exe` is the result of a search within and below the current working directory.
+where the default tool-path for `gendarme.exe` is the result of a search within and below the current working directory (**NOT** the value in the `WorkingDirectory` field).
 
 The enumeration types used are
 ```
